@@ -1,0 +1,672 @@
+
+/* =====================================
+   GS CALCULATOR V5.0
+   PREMIUM CSS DESIGN
+===================================== */
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #080d19;
+    --surface: #111a2d;
+    --surface-light: #1b2941;
+    --text: #f5f7ff;
+    --muted: #8491a8;
+    --primary: #6c63ff;
+    --primary-light: #918bff;
+    --accent: #16c8b3;
+    --border: rgba(255, 255, 255, 0.08);
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 15% 10%, #19234b 0, transparent 35%),
+        radial-gradient(circle at 85% 90%, #102e3c 0, transparent 35%),
+        var(--background);
+    color: var(--text);
+    padding: 30px 16px;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* MAIN CONTAINER */
+.app-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    background: linear-gradient(135deg, var(--primary), #00bfa6);
+    font-size: 21px;
+    font-weight: 900;
+    box-shadow: 0 8px 25px rgba(108, 99, 255, 0.35);
+}
+
+.logo-text h1 {
+    font-size: 21px;
+    letter-spacing: 1.5px;
+}
+
+.logo-text p {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.icon-btn {
+    width: 43px;
+    height: 43px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 21px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.icon-btn:hover {
+    background: var(--primary);
+    transform: translateY(-3px);
+}
+
+/* MAIN CONTENT */
+.main-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 22px;
+    align-items: start;
+}
+
+/* CALCULATOR */
+.calculator {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    padding: 25px;
+    background: rgba(17, 26, 45, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(20px);
+}
+
+.calculator-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calculator-top > span {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* DEG / RAD */
+.angle-controls {
+    display: flex;
+    gap: 5px;
+    padding: 4px;
+    border-radius: 10px;
+    background: var(--background);
+}
+
+.mode-btn {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mode-btn.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* DISPLAY */
+.display {
+    min-height: 130px;
+    padding: 20px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: #080e1c;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+}
+
+.previous-expression {
+    min-height: 20px;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.display-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-size: clamp(30px, 5vw, 43px);
+    font-weight: 600;
+    text-align: right;
+}
+
+.status-message {
+    margin-top: 8px;
+    color: var(--accent);
+    font-size: 11px;
+    text-align: right;
+}
+
+/* MEMORY BUTTONS */
+.memory-buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+    margin-bottom: 17px;
+}
+
+.memory-btn {
+    padding: 11px 3px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-light);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.memory-btn:hover {
+    color: white;
+    background: var(--primary);
+}
+
+/* BUTTON GRIDS */
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.scientific-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-bottom: 15px;
+}
+
+/* CALCULATOR BUTTONS */
+.calc-btn {
+    min-width: 0;
+    height: 58px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface-light);
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+}
+
+.calc-btn:hover {
+    background: #293a59;
+    transform: translateY(-2px);
+}
+
+.calc-btn:active {
+    transform: scale(0.96);
+}
+
+.scientific-grid .calc-btn {
+    height: 47px;
+    font-size: 14px;
+}
+
+.function-btn {
+    color: #aaa5ff;
+}
+
+.operator-btn {
+    background: rgba(108, 99, 255, 0.18);
+    color: var(--primary-light);
+    font-size: 23px;
+}
+
+.clear-btn {
+    background: rgba(255, 83, 112, 0.15);
+    color: #ff718c;
+}
+
+.equals-btn {
+    background: linear-gradient(135deg, var(--primary), #8b5cf6);
+    color: white;
+    font-size: 25px;
+    box-shadow: 0 7px 20px rgba(108, 99, 255, 0.25);
+}
+
+.equals-btn:hover {
+    background: linear-gradient(135deg, #817aff, #a47aff);
+}
+
+/* HISTORY PANEL */
+.history-panel {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: rgba(17, 26, 45, 0.92);
+    box-shadow: var(--shadow);
+}
+
+.history-panel.hidden {
+    display: none;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.history-header h2 {
+    font-size: 15px;
+}
+
+.clear-history-btn {
+    padding: 7px 11px;
+    border: none;
+    border-radius: 7px;
+    background: rgba(255, 83, 112, 0.15);
+    color: #ff718c;
+    cursor: pointer;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.empty-history {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 35px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.footer span {
+    color: var(--primary-light);
+    font-weight: 800;
+}
+
+/* LIGHT THEME */
+body.light-theme {
+    --background: #eef1fa;
+    --surface: #ffffff;
+    --surface-light: #e4e9f5;
+    --text: #182238;
+    --muted: #68758b;
+    --border: rgba(0, 0, 0, 0.1);
+    background: #eef1fa;
+}
+
+body.light-theme .calculator,
+body.light-theme .history-panel {
+    background: rgba(255, 255, 255, 0.95);
+}
+
+body.light-theme .display {
+    background: #e5eaf5;
+}
+
+body.light-theme .display-input {
+    color: #182238;
+}
+
+body.light-theme .icon-btn {
+    color: var(--text);
+}
+
+/* TABLET AND MOBILE */
+@media (max-width: 800px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+
+    .calculator {
+        max-width: 600px;
+    }
+
+    .history-panel {
+        width: 100%;
+        max-width: 600px;
+        margin: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px 9px;
+    }
+
+    .header {
+        margin-bottom: 22px;
+    }
+
+    .logo-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 17px;
+    }
+
+    .logo-text h1 {
+        font-size: 15px;
+    }
+
+    .logo-text p {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .icon-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .calculator {
+        padding: 15px 11px;
+        border-radius: 19px;
+    }
+
+    .calc-btn {
+        height: 53px;
+        font-size: 17px;
+    }
+
+    .scientific-grid .calc-btn {
+        height: 42px;
+        font-size: 12px;
+    }
+
+    .button-grid {
+        gap: 7px;
+    }
+
+    .memory-buttons {
+        gap: 5px;
+    }
+
+    .memory-btn {
+        font-size: 10px;
+    }
+
+    .display {
+        min-height: 115px;
+        padding: 14px;
+    }
+}
+
+/* =====================================
+   GS CALCULATOR V5.0
+   HISTORY PANEL STYLES
+===================================== */
+
+.history-item {
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface-light);
+    cursor: pointer;
+    transition: 0.2s;
+    overflow-wrap: anywhere;
+}
+
+.history-item:hover {
+    border-color: var(--primary);
+    transform: translateX(3px);
+}
+
+.history-item p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.history-item strong {
+    display: block;
+    color: var(--accent);
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.history-item small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* HISTORY PANEL SCROLL */
+.history-list {
+    max-height: 420px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.history-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+/* ACCESSIBILITY */
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* SMALL SCREEN HISTORY */
+@media (max-width: 480px) {
+    .history-panel {
+        padding: 15px;
+    }
+
+    .history-item {
+        padding: 11px;
+    }
+}
+.header-actions {
+    display: flex !important;
+    gap: 10px;
+    align-items: center;
+}
+
+.icon-btn {
+    display: grid !important;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    visibility: visible !important;
+    opacity: 1 !important;
+}/* =================================
+   GS CALCULATOR V5.0
+   BLACK GOLD LUXURY THEME
+================================= */
+
+:root {
+    --background: #080808;
+    --surface: #141414;
+    --surface-light: #222222;
+    --primary: #c9a227;
+    --primary-light: #f5d76e;
+    --accent: #e8c65a;
+    --text: #fffaf0;
+    --muted: #a69b7e;
+    --border: rgba(212, 175, 55, 0.22);
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+}
+
+body {
+    background:
+        radial-gradient(circle at 15% 10%, #33260d 0, transparent 35%),
+        radial-gradient(circle at 85% 90%, #25200e 0, transparent 35%),
+        #080808;
+}
+
+/* GOLD LOGO */
+
+.logo-icon {
+    background: linear-gradient(135deg, #f5d76e, #9c7415);
+    color: #111;
+    box-shadow: 0 8px 30px rgba(212, 175, 55, 0.3);
+}
+
+/* GOLD TEXT */
+
+.logo-text h1 {
+    color: #f5d76e;
+}
+
+/* CALCULATOR */
+
+.calculator {
+    background: rgba(20, 20, 20, 0.96);
+    border-color: rgba(212, 175, 55, 0.25);
+}
+
+/* DISPLAY */
+
+.display {
+    background: #050505;
+    border-color: rgba(212, 175, 55, 0.35);
+}
+
+.display-input {
+    color: #f5d76e;
+}
+
+/* BUTTONS */
+
+.calc-btn {
+    background: linear-gradient(145deg, #252525, #151515);
+    border-color: rgba(212, 175, 55, 0.16);
+}
+
+.calc-btn:hover {
+    background: linear-gradient(135deg, #594516, #30250d);
+    border-color: #d4af37;
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.15);
+}
+
+.function-btn {
+    color: #e6c65c;
+}
+
+.operator-btn {
+    background: rgba(212, 175, 55, 0.12);
+    color: #f5d76e;
+}
+
+.equals-btn {
+    background: linear-gradient(135deg, #f5d76e, #a77b15);
+    color: #111;
+    box-shadow: 0 7px 25px rgba(212, 175, 55, 0.25);
+}
+
+.equals-btn:hover {
+    background: linear-gradient(135deg, #ffe99a, #d4af37);
+}
+
+/* MEMORY */
+
+.memory-btn {
+    background: #211d13;
+    color: #e6c65c;
+    border-color: rgba(212, 175, 55, 0.2);
+}
+
+/* DEG RAD */
+
+.mode-btn.active {
+    background: linear-gradient(135deg, #f5d76e, #a77b15);
+    color: #111;
+}
+
+/* HISTORY */
+
+.history-panel {
+    background: rgba(20, 20, 20, 0.97);
+    border-color: rgba(212, 175, 55, 0.25);
+}
+
+.history-item strong {
+    color: #f5d76e;
+}
+
+/* FOOTER */
+
+.footer span {
+    color: #f5d76e;
+}
