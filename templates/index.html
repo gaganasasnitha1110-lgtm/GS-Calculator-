@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GS CALCULATOR | Scientific Calculator</title>
+
+    <meta name="description" content="GS Calculator - A modern scientific calculator with advanced mathematical features.">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">GS</div>
+                <div class="logo-text">
+                    <h1>GS CALCULATOR</h1>
+                    <p>SMART SCIENTIFIC CALCULATOR</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button id="themeBtn" class="icon-btn" aria-label="Change theme">
+                    ☀
+                </button>
+
+                <button id="historyBtn" class="icon-btn" aria-label="Show history">
+                    ◷
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- CALCULATOR -->
+            <section class="calculator">
+
+                <div class="calculator-top">
+                    <span>SCIENTIFIC MODE</span>
+
+                    <div class="angle-controls">
+                        <button id="degBtn" class="mode-btn active">DEG</button>
+                        <button id="radBtn" class="mode-btn">RAD</button>
+                    </div>
+                </div>
+
+                <!-- DISPLAY -->
+                <div class="display">
+                    <div id="previousExpression" class="previous-expression"></div>
+
+                    <input
+                        type="text"
+                        id="display"
+                        class="display-input"
+                        value="0"
+                        placeholder="0"
+                        readonly
+                        aria-label="Calculator display"
+                    >
+
+                    <div id="statusMessage" class="status-message">
+                        Ready
+                    </div>
+                </div>
+
+                <!-- MEMORY BUTTONS -->
+                <div class="memory-buttons">
+                    <button class="memory-btn" data-action="memory-clear">MC</button>
+                    <button class="memory-btn" data-action="memory-recall">MR</button>
+                    <button class="memory-btn" data-action="memory-add">M+</button>
+                    <button class="memory-btn" data-action="memory-subtract">M-</button>
+                    <button class="memory-btn" data-action="memory-save">MS</button>
+                </div>
+
+                <!-- SCIENTIFIC BUTTONS -->
+                <div class="button-grid scientific-grid">
+
+                    <button class="calc-btn function-btn" data-value="sin(">sin</button>
+                    <button class="calc-btn function-btn" data-value="cos(">cos</button>
+                    <button class="calc-btn function-btn" data-value="tan(">tan</button>
+                    <button class="calc-btn function-btn" data-value="sqrt(">√</button>
+                    <button class="calc-btn function-btn" data-value="^">xʸ</button>
+
+                    <button class="calc-btn function-btn" data-value="log(">log</button>
+                    <button class="calc-btn function-btn" data-value="ln(">ln</button>
+                    <button class="calc-btn function-btn" data-value="(">(</button>
+                    <button class="calc-btn function-btn" data-value=")">)</button>
+                    <button class="calc-btn function-btn" data-value="!">x!</button>
+
+                </div>
+
+                <!-- MAIN BUTTONS -->
+                <div class="button-grid main-grid">
+
+                    <button class="calc-btn clear-btn" data-action="clear">AC</button>
+                    <button class="calc-btn function-btn" data-action="delete">DEL</button>
+                    <button class="calc-btn function-btn" data-value="%">%</button>
+                    <button class="calc-btn operator-btn" data-value="/">÷</button>
+
+                    <button class="calc-btn" data-value="7">7</button>
+                    <button class="calc-btn" data-value="8">8</button>
+                    <button class="calc-btn" data-value="9">9</button>
+                    <button class="calc-btn operator-btn" data-value="*">×</button>
+
+                    <button class="calc-btn" data-value="4">4</button>
+                    <button class="calc-btn" data-value="5">5</button>
+                    <button class="calc-btn" data-value="6">6</button>
+                    <button class="calc-btn operator-btn" data-value="-">−</button>
+
+                    <button class="calc-btn" data-value="1">1</button>
+                    <button class="calc-btn" data-value="2">2</button>
+                    <button class="calc-btn" data-value="3">3</button>
+                    <button class="calc-btn operator-btn" data-value="+">+</button>
+
+                    <button class="calc-btn function-btn" data-value="π">π</button>
+                    <button class="calc-btn" data-value="0">0</button>
+                    <button class="calc-btn" data-value=".">.</button>
+                    <button class="calc-btn equals-btn" data-action="calculate">=</button>
+
+                </div>
+
+            </section>
+
+            <!-- HISTORY PANEL -->
+            <aside id="historyPanel" class="history-panel hidden">
+
+                <div class="history-header">
+                    <h2>Calculation History</h2>
+
+                    <button id="clearHistoryBtn" class="clear-history-btn">
+                        Clear
+                    </button>
+                </div>
+
+                <div id="historyList" class="history-list">
+                    <p class="empty-history">No calculations yet.</p>
+                </div>
+
+            </aside>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>GS CALCULATOR <span>V5.0</span></p>
+            <p>Designed for smarter calculations.</p>
+        </footer>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/mathjs@14.8.1/lib/browser/math.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
